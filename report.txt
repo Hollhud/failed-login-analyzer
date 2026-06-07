@@ -1,0 +1,18 @@
+Total successful logins: 1
+Total failed logins: 11
+
+Failed Login Security Report
+============================
+
+mary: 2 failed login attempts
+admin: 9 failed login attempts
+
+Failed Logins by IP Address:
+192.168.1.15: 2 failed login attempts
+192.168.1.50: 9 failed login attempts
+
+Top Failed User: admin (9 attempts)
+Top Failed IP: 192.168.1.50 (9 attempts)
+
+Potential Security Alerts:
+WARNING: IP 192.168.1.50 exceeded the failed login threshold with 9 attempts.
