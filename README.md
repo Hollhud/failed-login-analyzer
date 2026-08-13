@@ -1,330 +1,68 @@
 # Failed Login Analyzer
 
-## Project Overview
-Project Location:
-/Users/holleylongfield/failed-login-analyzer
+A Python security log analysis tool that parses login data, detects suspicious authentication activity, and generates a summary report.
 
-Return to project:
-cd ~/failed-login-analyzer
+## What it does
 
-This project is a beginner-friendly Python security log analysis tool.
+- Reads login records from a CSV file (date, time, username, status, IP address)
+- Counts total successful and failed login attempts
+- Tracks failed login attempts by username and by IP address
+- Identifies the most-targeted user account and the most active offending IP address
+- Flags accounts or IP addresses that exceed a configurable failed-login threshold
+- Writes a summary security report to `report.txt`
 
-It reads login data from a CSV file, identifies failed login attempts, counts them by username and IP address, and generates a simple security report.
+## How it works
 
-The purpose of this project is to practise:
+```
+login_data.csv  →  analyzer.py  →  report.txt
+```
 
-* Python basics
-* CSV file handling
-* Terminal/Bash commands
-* Security log analysis
-* Basic data processing
-* Report generation
-* Debugging workflow
+The script reads each row of the CSV, tallies failed attempts by user and by IP, and writes a plain-text report with per-user and per-IP breakdowns, the top offender in each category, and any threshold warnings.
 
----
-
-## Project Folder Location
-
-The project is stored here:
+## Usage
 
 ```bash
-/Users/holleylongfield/failed-login-analyzer
+python3 analyzer.py
 ```
 
-To open the project folder in Terminal:
+This reads `login_data.csv` in the same directory and produces `report.txt`.
 
-```bash
-cd ~/failed-login-analyzer
+## Example output
+
 ```
+Total successful logins: 5
+Total failed logins: 20
 
-To check I am in the correct folder:
-
-```bash
-pwd
-```
-
-Expected output:
-
-```bash
-/Users/holleylongfield/failed-login-analyzer
-```
-
-To list the files in the project:
-
-```bash
-ls
-```
-
-Expected files:
-
-```bash
-analyzer.py
-login_data.csv
-report.txt
-```
-
-Finder equivalent:
-
-```text
-Macintosh HD > Users > holleylongfield > failed-login-analyzer
-```
-
----
-
-## Files in This Project
-
-### 1. login_data.csv
-
-This is the input data file.
-
-It contains fake login records with:
-
-* date
-* time
-* username
-* login status
-* IP address
-
-Current structure:
-
-```csv
-date,time,username,status,ip_address
-2026-05-31,09:15,john,success,192.168.1.10
-2026-05-31,09:17,mary,failed,192.168.1.15
-2026-05-31,09:18,mary,failed,192.168.1.15
-2026-05-31,09:20,admin,failed,192.168.1.50
-2026-05-31,09:21,admin,failed,192.168.1.50
-2026-05-31,09:22,admin,failed,192.168.1.50
-2026-05-31,09:23,admin,failed,192.168.1.50
-2026-05-31,09:24,admin,failed,192.168.1.50
-2026-05-31,09:25,admin,failed,192.168.1.50
-```
-
----
-
-### 2. analyzer.py
-
-This is the Python script.
-
-It does the following:
-
-1. Imports Python's built-in CSV module.
-2. Sets a failed login threshold.
-3. Creates dictionaries to store failed login counts.
-4. Reads each row from `login_data.csv`.
-5. Checks whether the login status is `"failed"`.
-6. Counts failed logins by username.
-7. Counts failed logins by IP address.
-8. Writes the results into `report.txt`.
-9. Adds a warning if a user exceeds the failed login threshold.
-
----
-
-### 3. report.txt
-
-This is the output file.
-
-It is generated when the Python script runs.
-
-Example output:
-
-```text
 Failed Login Security Report
 ============================
 
+admin: 11 failed login attempts
+guest: 5 failed login attempts
 mary: 2 failed login attempts
-admin: 6 failed login attempts
 
 Failed Logins by IP Address:
-192.168.1.15: 2 failed login attempts
-192.168.1.50: 6 failed login attempts
+192.168.1.50: 11 failed login attempts
+192.168.1.77: 5 failed login attempts
+
+Top Failed User: admin (11 attempts)
+Top Failed IP: 192.168.1.50 (11 attempts)
 
 Potential Security Alerts:
-No suspicious activity detected.
+WARNING: admin exceeded the failed login threshold with 11 attempts.
+WARNING: IP 192.168.1.50 exceeded the failed login threshold with 5 attempts.
 ```
 
----
+## Configuration
 
-## How to Run the Project
-
-From Terminal:
-
-```bash
-cd ~/failed-login-analyzer
-```
-
-Run the Python script:
-
-```bash
-python3 analyzer.py
-```
-
-Expected terminal message:
-
-```bash
-Analysis complete. Report generated as report.txt
-```
-
-View the report:
-
-```bash
-cat report.txt
-```
-
----
-
-## Useful Terminal Commands
-
-### Go to the project folder
-
-```bash
-cd ~/failed-login-analyzer
-```
-
-### Show current location
-
-```bash
-pwd
-```
-
-### List files
-
-```bash
-ls
-```
-
-### View the CSV data
-
-```bash
-cat login_data.csv
-```
-
-### Run the Python script
-
-```bash
-python3 analyzer.py
-```
-
-### View the generated report
-
-```bash
-cat report.txt
-```
-
-### Open the project in VS Code
-
-```bash
-code .
-```
-
-### Open one file in VS Code
-
-```bash
-code analyzer.py
-```
-
----
-
-## What the Current Version Does
-
-The current version analyzes failed login attempts.
-
-It answers:
-
-1. Which users had failed logins?
-2. How many failed logins did each user have?
-3. Which IP addresses produced failed logins?
-4. How many failed attempts came from each IP address?
-5. Did any user exceed the configured failed login threshold?
-
-Current threshold:
+Thresholds are set as constants at the top of `analyzer.py`:
 
 ```python
 FAILED_LOGIN_THRESHOLD = 10
+FAILED_IP_THRESHOLD = 5
 ```
 
-This means the program only creates a warning if a user has 10 or more failed login attempts.
+## Notes
 
----
+- `login_data.csv` in this repository contains synthetic, fabricated data for demonstration purposes only — no real user or system data is included.
+- Built as a self-directed project to practice log parsing, pattern detection, and security-relevant data analysis, using AI-assisted development alongside manual testing.
 
-## Current Project Flow
-
-```text
-login_data.csv
-      ↓
-analyzer.py
-      ↓
-report.txt
-```
-
-Meaning:
-
-1. The CSV file stores login data.
-2. The Python script reads and analyzes the data.
-3. The report file displays the results.
-
----
-
-## Important Learning Point
-
-If I change `analyzer.py` or `login_data.csv`, I must run the script again:
-
-```bash
-python3 analyzer.py
-```
-
-Then I can view the updated report:
-
-```bash
-cat report.txt
-```
-
-If I only run:
-
-```bash
-cat report.txt
-```
-
-without rerunning the Python script, I may only see the old report.
-
----
-
-## What I Have Learned So Far
-
-So far, this project has helped me practise:
-
-* Creating and navigating a project directory.
-* Using Terminal/Bash commands.
-* Running Python from the command line.
-* Reading CSV data with Python.
-* Using dictionaries to count values.
-* Using conditionals to check for failed logins.
-* Writing output to a text report.
-* Debugging when the output was not what I expected.
-* Understanding the difference between source code, input data, and output files.
-
----
-
-## Next Planned Features
-
-Possible next improvements:
-
-1. Add alerts for suspicious IP addresses.
-2. Show the top failed login user.
-3. Show the top failed login IP address.
-4. Count total successful and failed logins.
-5. Add a larger sample dataset.
-6. Create a GitHub repository.
-7. Add this project to my CV.
-
-UPdate on Functionality
-## Features
-
-- Reads login data from a CSV file
-- Counts successful logins
-- Counts failed logins
-- Tracks failed login attempts by username
-- Tracks failed login attempts by IP address
-- Identifies the most targeted user account
-- Identifies the IP address with the most failed login attempts
-- Generates a security report
